@@ -1,0 +1,13 @@
+iter 0 ok, bytes 1353 chunks 451
+iter 50 ok, bytes 3588 chunks 1
+iter 100 ok, bytes 1964 chunks 6
+iter 150 ok, bytes 6148 chunks 20
+iter 200 ok, bytes 362 chunks 22
+iter 250 ok, bytes 5025 chunks 2
+iter 300 ok, bytes 1107 chunks 12
+iter 350 ok, bytes 6493 chunks 6493
+iter 400 ok, bytes 7438 chunks 1860
+iter 450 ok, bytes 10928 chunks 5464
+random differential: 500 streams PASSED
+exhaustive cuts: 7633 feed splits PASSED
+RANDOM FUZZ ALL PASSED

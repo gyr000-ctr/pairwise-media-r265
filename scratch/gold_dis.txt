@@ -1,0 +1,383 @@
+
+============================== __init__ ==============================
+  8           0 RESUME                   0
+
+  9           2 LOAD_GLOBAL              1 (NULL + int)
+             12 LOAD_FAST                1 (max_payload)
+             14 CALL                     1
+             22 LOAD_FAST                0 (self)
+             24 STORE_ATTR               1 (max_payload)
+
+ 10          34 LOAD_CONST               1 (b'')
+             36 LOAD_FAST                0 (self)
+             38 STORE_ATTR               2 (_buf)
+
+ 11          48 LOAD_CONST               2 (False)
+             50 LOAD_FAST                0 (self)
+             52 STORE_ATTR               3 (_done)
+
+ 12          62 LOAD_CONST               3 (0)
+             64 LOAD_FAST                0 (self)
+             66 STORE_ATTR               4 (accepted)
+
+ 13          76 LOAD_CONST               3 (0)
+             78 LOAD_FAST                0 (self)
+             80 STORE_ATTR               5 (rejected)
+             90 RETURN_CONST             0 (None)
+
+============================== feed ==============================
+ 15           0 RESUME                   0
+
+ 16           2 LOAD_FAST                0 (self)
+              4 LOAD_ATTR                0 (_done)
+             24 POP_JUMP_IF_FALSE       11 (to 48)
+
+ 17          26 LOAD_GLOBAL              3 (NULL + ValueError)
+             36 LOAD_CONST               1 ('finish() 之后不能再接纳数据')
+             38 CALL                     1
+             46 RAISE_VARARGS            1
+
+ 18     >>   48 LOAD_GLOBAL              5 (NULL + isinstance)
+             58 LOAD_FAST                1 (chunk)
+             60 LOAD_GLOBAL              6 (bytes)
+             70 LOAD_GLOBAL              8 (bytearray)
+             80 LOAD_GLOBAL             10 (memoryview)
+             90 BUILD_TUPLE              3
+             92 CALL                     2
+            100 POP_JUMP_IF_TRUE        23 (to 148)
+
+ 19         102 LOAD_FAST                0 (self)
+            104 COPY                     1
+            106 LOAD_ATTR               12 (rejected)
+            126 LOAD_CONST               2 (1)
+            128 BINARY_OP               13 (+=)
+            132 SWAP                     2
+            134 STORE_ATTR               6 (rejected)
+
+ 20         144 BUILD_LIST               0
+            146 RETURN_VALUE
+
+ 21     >>  148 LOAD_FAST                0 (self)
+            150 LOAD_ATTR               14 (_buf)
+            170 LOAD_GLOBAL              7 (NULL + bytes)
+            180 LOAD_FAST                1 (chunk)
+            182 CALL                     1
+            190 BINARY_OP                0 (+)
+            194 STORE_FAST               2 (buf)
+
+ 22         196 BUILD_LIST               0
+            198 STORE_FAST               3 (out)
+
+ 23         200 LOAD_CONST               3 (0)
+            202 STORE_FAST               4 (pos)
+
+ 24         204 LOAD_GLOBAL             17 (NULL + len)
+            214 LOAD_FAST                2 (buf)
+            216 CALL                     1
+            224 STORE_FAST               5 (n)
+
+ 25     >>  226 LOAD_FAST                4 (pos)
+            228 LOAD_FAST                5 (n)
+            230 COMPARE_OP               2 (<)
+            234 EXTENDED_ARG             1
+            236 POP_JUMP_IF_FALSE      382 (to 1002)
+
+ 26     >>  238 LOAD_FAST                2 (buf)
+            240 LOAD_FAST                4 (pos)
+            242 BINARY_SUBSCR
+            246 LOAD_GLOBAL             18 (SYNC)
+            256 COMPARE_OP              55 (!=)
+            260 POP_JUMP_IF_FALSE        6 (to 274)
+
+ 27         262 LOAD_FAST                4 (pos)
+            264 LOAD_CONST               2 (1)
+            266 BINARY_OP               13 (+=)
+            270 STORE_FAST               4 (pos)
+
+ 28         272 JUMP_BACKWARD           24 (to 226)
+
+ 29     >>  274 LOAD_FAST                4 (pos)
+            276 LOAD_CONST               4 (8)
+            278 BINARY_OP                0 (+)
+            282 LOAD_FAST                5 (n)
+            284 COMPARE_OP              68 (>)
+            288 POP_JUMP_IF_FALSE        2 (to 294)
+
+ 30         290 EXTENDED_ARG             1
+            292 JUMP_FORWARD           354 (to 1002)
+
+ 31     >>  294 LOAD_FAST                2 (buf)
+            296 LOAD_FAST                4 (pos)
+            298 LOAD_CONST               2 (1)
+            300 BINARY_OP                0 (+)
+            304 BINARY_SUBSCR
+            308 STORE_FAST               6 (kind)
+
+ 32         310 LOAD_FAST                2 (buf)
+            312 LOAD_FAST                4 (pos)
+            314 LOAD_CONST               5 (2)
+            316 BINARY_OP                0 (+)
+            320 BINARY_SUBSCR
+            324 LOAD_FAST                2 (buf)
+            326 LOAD_FAST                4 (pos)
+            328 LOAD_CONST               6 (3)
+            330 BINARY_OP                0 (+)
+            334 BINARY_SUBSCR
+            338 LOAD_CONST               4 (8)
+            340 BINARY_OP                3 (<<)
+            344 BINARY_OP                7 (|)
+            348 STORE_FAST               7 (ln)
+
+ 33         350 LOAD_FAST                6 (kind)
+            352 LOAD_CONST               2 (1)
+            354 COMPARE_OP               2 (<)
+            358 POP_JUMP_IF_TRUE        20 (to 400)
+            360 LOAD_FAST                6 (kind)
+            362 LOAD_CONST               7 (15)
+            364 COMPARE_OP              68 (>)
+            368 POP_JUMP_IF_TRUE        15 (to 400)
+            370 LOAD_FAST                7 (ln)
+            372 LOAD_FAST                0 (self)
+            374 LOAD_ATTR               20 (max_payload)
+            394 COMPARE_OP              68 (>)
+            398 POP_JUMP_IF_FALSE       27 (to 454)
+
+ 34     >>  400 LOAD_FAST                0 (self)
+            402 COPY                     1
+            404 LOAD_ATTR               12 (rejected)
+            424 LOAD_CONST               2 (1)
+            426 BINARY_OP               13 (+=)
+            430 SWAP                     2
+            432 STORE_ATTR               6 (rejected)
+
+ 35         442 LOAD_FAST                4 (pos)
+            444 LOAD_CONST               2 (1)
+            446 BINARY_OP               13 (+=)
+            450 STORE_FAST               4 (pos)
+
+ 36         452 JUMP_BACKWARD          114 (to 226)
+
+ 37     >>  454 LOAD_CONST               8 (7)
+            456 LOAD_FAST                7 (ln)
+            458 BINARY_OP                0 (+)
+            462 LOAD_CONST               7 (15)
+            464 BINARY_OP                0 (+)
+            468 LOAD_CONST               9 (4)
+            470 BINARY_OP                9 (>>)
+            474 STORE_FAST               8 (nblk)
+
+ 38         476 LOAD_FAST                4 (pos)
+            478 LOAD_CONST               2 (1)
+            480 BINARY_OP                0 (+)
+            484 LOAD_FAST                8 (nblk)
+            486 LOAD_CONST              10 (17)
+            488 BINARY_OP                5 (*)
+            492 BINARY_OP                0 (+)
+            496 STORE_FAST               9 (end)
+
+ 39         498 LOAD_FAST                9 (end)
+            500 LOAD_FAST                5 (n)
+            502 COMPARE_OP              68 (>)
+            506 POP_JUMP_IF_FALSE        1 (to 510)
+
+ 40         508 JUMP_FORWARD           246 (to 1002)
+
+ 41     >>  510 BUILD_LIST               0
+            512 STORE_FAST              10 (body)
+
+ 42         514 LOAD_CONST              11 (False)
+            516 STORE_FAST              11 (bad)
+
+ 43         518 LOAD_GLOBAL             23 (NULL + range)
+            528 LOAD_FAST                8 (nblk)
+            530 CALL                     1
+            538 GET_ITER
+        >>  540 FOR_ITER                83 (to 710)
+            544 STORE_FAST              12 (b)
+
+ 44         546 LOAD_FAST                4 (pos)
+            548 LOAD_CONST               2 (1)
+            550 BINARY_OP                0 (+)
+            554 LOAD_FAST               12 (b)
+            556 LOAD_CONST              10 (17)
+            558 BINARY_OP                5 (*)
+            562 BINARY_OP                0 (+)
+            566 STORE_FAST              13 (base)
+
+ 45         568 LOAD_CONST               3 (0)
+            570 STORE_FAST              14 (acc)
+
+ 46         572 LOAD_GLOBAL             23 (NULL + range)
+            582 LOAD_CONST              12 (16)
+            584 CALL                     1
+            592 GET_ITER
+        >>  594 FOR_ITER                13 (to 624)
+            598 STORE_FAST              15 (k)
+
+ 47         600 LOAD_FAST               14 (acc)
+            602 LOAD_FAST                2 (buf)
+            604 LOAD_FAST               13 (base)
+            606 LOAD_FAST               15 (k)
+            608 BINARY_OP                0 (+)
+            612 BINARY_SUBSCR
+            616 BINARY_OP               13 (+=)
+            620 STORE_FAST              14 (acc)
+            622 JUMP_BACKWARD           15 (to 594)
+
+ 46     >>  624 END_FOR
+
+ 48         626 LOAD_FAST               14 (acc)
+            628 LOAD_CONST              13 (255)
+            630 BINARY_OP                1 (&)
+            634 LOAD_FAST                2 (buf)
+            636 LOAD_FAST               13 (base)
+            638 LOAD_CONST              12 (16)
+            640 BINARY_OP                0 (+)
+            644 BINARY_SUBSCR
+            648 COMPARE_OP              55 (!=)
+            652 POP_JUMP_IF_FALSE        4 (to 662)
+
+ 49         654 LOAD_CONST              14 (True)
+            656 STORE_FAST              11 (bad)
+
+ 50         658 POP_TOP
+            660 JUMP_FORWARD            25 (to 712)
+
+ 51     >>  662 LOAD_FAST               10 (body)
+            664 LOAD_ATTR               25 (NULL|self + append)
+            684 LOAD_FAST                2 (buf)
+            686 LOAD_FAST               13 (base)
+            688 LOAD_FAST               13 (base)
+            690 LOAD_CONST              12 (16)
+            692 BINARY_OP                0 (+)
+            696 BINARY_SLICE
+            698 CALL                     1
+            706 POP_TOP
+            708 JUMP_BACKWARD           85 (to 540)
+
+ 43     >>  710 END_FOR
+
+ 52     >>  712 LOAD_FAST               11 (bad)
+            714 POP_JUMP_IF_FALSE       28 (to 772)
+
+ 53         716 LOAD_FAST                0 (self)
+            718 COPY                     1
+            720 LOAD_ATTR               12 (rejected)
+            740 LOAD_CONST               2 (1)
+            742 BINARY_OP               13 (+=)
+            746 SWAP                     2
+            748 STORE_ATTR               6 (rejected)
+
+ 54         758 LOAD_FAST                4 (pos)
+            760 LOAD_CONST               2 (1)
+            762 BINARY_OP               13 (+=)
+            766 STORE_FAST               4 (pos)
+
+ 55         768 EXTENDED_ARG             1
+            770 JUMP_BACKWARD          273 (to 226)
+
+ 56     >>  772 LOAD_CONST              15 (b'')
+            774 LOAD_ATTR               27 (NULL|self + join)
+            794 LOAD_FAST               10 (body)
+            796 CALL                     1
+            804 STORE_FAST              16 (flat)
+
+ 57         806 LOAD_FAST                3 (out)
+            808 LOAD_ATTR               25 (NULL|self + append)
+            828 LOAD_FAST                2 (buf)
+            830 LOAD_FAST                4 (pos)
+            832 LOAD_CONST               9 (4)
+            834 BINARY_OP                0 (+)
+            838 BINARY_SUBSCR
+            842 LOAD_FAST                2 (buf)
+            844 LOAD_FAST                4 (pos)
+            846 LOAD_CONST              16 (5)
+            848 BINARY_OP                0 (+)
+            852 BINARY_SUBSCR
+            856 LOAD_CONST               4 (8)
+            858 BINARY_OP                3 (<<)
+            862 BINARY_OP                7 (|)
+            866 LOAD_FAST                2 (buf)
+            868 LOAD_FAST                4 (pos)
+            870 LOAD_CONST              17 (6)
+            872 BINARY_OP                0 (+)
+            876 BINARY_SUBSCR
+            880 LOAD_CONST              12 (16)
+            882 BINARY_OP                3 (<<)
+            886 BINARY_OP                7 (|)
+
+ 58         890 LOAD_FAST                2 (buf)
+            892 LOAD_FAST                4 (pos)
+            894 LOAD_CONST               8 (7)
+            896 BINARY_OP                0 (+)
+            900 BINARY_SUBSCR
+            904 LOAD_CONST              18 (24)
+            906 BINARY_OP                3 (<<)
+
+ 57         910 BINARY_OP                7 (|)
+
+ 58         914 LOAD_FAST                6 (kind)
+            916 LOAD_FAST               16 (flat)
+            918 LOAD_CONST               8 (7)
+            920 LOAD_CONST               8 (7)
+            922 LOAD_FAST                7 (ln)
+            924 BINARY_OP                0 (+)
+            928 BINARY_SLICE
+
+ 57         930 BUILD_TUPLE              3
+            932 CALL                     1
+            940 POP_TOP
+
+ 59         942 LOAD_FAST                0 (self)
+            944 COPY                     1
+            946 LOAD_ATTR               28 (accepted)
+            966 LOAD_CONST               2 (1)
+            968 BINARY_OP               13 (+=)
+            972 SWAP                     2
+            974 STORE_ATTR              14 (accepted)
+
+ 60         984 LOAD_FAST                9 (end)
+            986 STORE_FAST               4 (pos)
+
+ 25         988 LOAD_FAST                4 (pos)
+            990 LOAD_FAST                5 (n)
+            992 COMPARE_OP               2 (<)
+            996 POP_JUMP_IF_FALSE        2 (to 1002)
+            998 EXTENDED_ARG             1
+           1000 JUMP_BACKWARD          382 (to 238)
+
+ 61     >> 1002 LOAD_FAST                2 (buf)
+           1004 LOAD_FAST                4 (pos)
+           1006 LOAD_CONST               0 (None)
+           1008 BINARY_SLICE
+           1010 LOAD_FAST                0 (self)
+           1012 STORE_ATTR               7 (_buf)
+
+ 62        1022 LOAD_FAST                3 (out)
+           1024 RETURN_VALUE
+
+============================== finish ==============================
+ 64           0 RESUME                   0
+
+ 65           2 LOAD_CONST               1 (True)
+              4 LOAD_FAST                0 (self)
+              6 STORE_ATTR               0 (_done)
+
+ 66          16 LOAD_FAST                0 (self)
+             18 LOAD_ATTR                2 (_buf)
+             38 POP_JUMP_IF_FALSE       28 (to 96)
+
+ 67          40 LOAD_FAST                0 (self)
+             42 COPY                     1
+             44 LOAD_ATTR                4 (rejected)
+             64 LOAD_CONST               2 (1)
+             66 BINARY_OP               13 (+=)
+             70 SWAP                     2
+             72 STORE_ATTR               2 (rejected)
+
+ 68          82 LOAD_CONST               3 (b'')
+             84 LOAD_FAST                0 (self)
+             86 STORE_ATTR               1 (_buf)
+
+ 69     >>   96 BUILD_LIST               0
+             98 RETURN_VALUE

@@ -1,0 +1,7 @@
+[ok] explicit five-category + robustness assertions
+[ok] differential streams compared: 20 total bytes ~ 265965
+[ok] truncation fuzz done
+[ok] 8-thread equivalence + 32-task stress, threaded frames= 96
+
+ALL DIFFERENTIAL/CONCURRENCY TESTS PASSED
+EXIT=0
